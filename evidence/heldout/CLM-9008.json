@@ -1,0 +1,67 @@
+{
+  "claim_id": "CLM-9008",
+  "decision": "needs_info",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-206"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Nina,\n\nWe are unable to find an employee record that matches your City Cabs claim CLM-9008 (expense date 2026-02-26, amount USD 31.00), so we cannot review it yet. To continue, please send us your name exactly as it appears in the HR directory, or your employee ID. Once we receive this, the claim can be decided.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:25:37Z",
+  "reviewer_note": "Employee \"Nina Roberts\" not found in directory; need exact HR name or employee ID. Otherwise a $31 taxi with receipt, filed on time, no duplicates.",
+  "audit": {
+    "settled_by": "5. missing documentation or pre-approval",
+    "claimed_amount_usd": 31.0,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "4 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "settles",
+        "detail": "your name exactly as it appears in the HR directory, or your employee ID"
+      }
+    ],
+    "line_items": [],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "ground_transport",
+          "amount": 31,
+          "label": "Taxi to client office"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "09e04331-7487-4d67-8e1d-8661667256eb",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": []
+}

@@ -1,0 +1,73 @@
+A follow-up that changes the saved decision, recorded 2026-11-28T03:26:37Z. CLM-3006 was reviewed earlier by another process.
+
+$ python -m claimreviewer show CLM-3006   (before)
+Claim            CLM-3006
+Decision         NEEDS_INFO
+Approved amount  USD 0.00
+Policy refs      EX-204
+Flags            missing_receipt
+Escalate to      none
+Settled by       check 5. missing documentation or pre-approval
+Reply status     held_for_approval
+
+Draft reply to the employee:
+Hi Omar,
+
+Your claim CLM-3006 for USD 42.00 from Uber, dated 2026-02-24, needs more information before it can be decided. A receipt is required for any item worth USD 25.00 or more, and none is attached to this claim.
+
+Please send a receipt (or an accepted replacement) showing the vendor, the date and the amount. The claim can be decided once we receive it. A finance reviewer makes the final decision.
+
+Finance Operations
+
+Session c4708714-b16f-4827-8085-34f913cc8ea4: 1 turn(s), total cost USD 0.0335
+
+$ python -m claimreviewer ask CLM-3006 "The employee has sent the receipt." --receipt-received
+  → [reviewer] claims.assess_claim {"claim_id": "CLM-3006", "items": [{"type": "ground_transport", "amount": 42, "label": "Uber airport to client site, Austin"}]}
+  ← [reviewer] claims.assess_claim ok
+  → [reviewer] Agent {"description": "Write updated reply", "prompt": "Write and submit a new reply for claim CLM-3006 using get_reply_brief, then submit_reply_draft. The decision is now approve (receipt received).", "subagent_type": "reply-writer"}
+  → [reply-writer] claims.get_reply_brief {"claim_id": "CLM-3006"}
+  ← [reply-writer] claims.get_reply_brief ok
+  → [reply-writer] claims.submit_reply_draft {"claim_id": "CLM-3006", "reply": "Hi Omar,\n\nThank you for submitting your Uber expense claim from 2026-02-24 for USD 42.00. We reviewed it against the expense policy, and it is within policy. We recommend reimbursing the full recommended amount of USD 42.00. A finance reviewer will check this rec…
+  ← [reply-writer] claims.submit_reply_draft ok
+  ← [reviewer] Agent ok
+  → [reviewer] claims.save_decision {"claim_id": "CLM-3006", "decision": "approve", "approved_amount_usd": 42, "escalate_to": "none", "reviewer_note": "Receipt now confirmed by reviewer. All checks pass; full $42.00 recommended. Month-to-date would be $942 of $2,500."}
+  ← [reviewer] claims.save_decision ok
+
+Assistant:
+**CLM-3006: the decision is now approve, $42.00, with no escalation.**
+
+- **What changed:** With the receipt confirmed, the documentation check passes. The earlier checks still pass too: not prohibited, not a duplicate, filed 6 days after the expense, not a split purchase.
+- **Amount:** The full $42.00 is reimbursable. Month-to-date would be $942 of the $2,500 monthly cap, so the cap isn't an issue.
+- **Flags:** None.
+- **Policy reference:** EX-202.
+- **Saved:** The new decision is saved in the outbox and replaces the earlier needs_info one.
+
+**Draft reply (held until you approve it):**
+
+> Hi Omar,
+>
+> Thank you for submitting your Uber expense claim from 2026-02-24 for USD 42.00. We reviewed it against the expense policy, and it is within policy. We recommend reimbursing the full recommended amount of USD 42.00. A finance reviewer will check this recommendation and make the final decision.
+>
+> Finance Operations
+
+----- saved decision (outbox/) -----
+Claim            CLM-3006
+Decision         APPROVE
+Approved amount  USD 42.00
+Policy refs      EX-202
+Flags            -
+Escalate to      none
+Settled by       check 8. approve
+Reply status     held_for_approval
+
+Draft reply to the employee:
+Hi Omar,
+
+Thank you for submitting your Uber expense claim from 2026-02-24 for USD 42.00. We reviewed it against the expense policy, and it is within policy. We recommend reimbursing the full recommended amount of USD 42.00. A finance reviewer will check this recommendation and make the final decision.
+
+Finance Operations
+
+[4 turns, 5 tool calls, cost USD 0.0528, session c4708714-b16f-4827-8085-34f913cc8ea4]
+
+Saved file now: approve 42.0 | reply held_for_approval | receipt confirmed by reviewer: True
+Previous version kept in history: needs_info 0.0

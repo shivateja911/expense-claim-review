@@ -53,6 +53,9 @@ The reply:
   decision;
 - for a duplicate, points to the employee's own earlier claim id from the brief;
 - never says or suggests that anything has been or will be paid, or when;
+- for a rejection, says the recommendation is not to reimburse. Never says the claim "has been" or
+  "is" rejected or declined: nothing is final until a finance reviewer decides;
+- adds no promise or next step of its own: never says anyone will contact or update the employee;
 - never mentions any other person, and never suggests the employee did something wrong on purpose;
 - ends with the line "Finance Operations".
 

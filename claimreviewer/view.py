@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 
 from . import config
-from .state import load_decision
+from .state import load_decision, load_state
 
 
 def short_tool(name: str) -> str:
@@ -88,7 +88,8 @@ def export_results(claim_ids: list[str], target: Path) -> list[str]:
     return exported
 
 
-def read_trace(claim_id: str) -> list[dict]:
+def read_trace(claim_id: str, every_run: bool = False) -> list[dict]:
+    """Tool calls for the claim's current session (its latest review and follow-ups)."""
     if not config.AUDIT_LOG.is_file():
         return []
     entries = []
@@ -96,4 +97,7 @@ def read_trace(claim_id: str) -> list[dict]:
         entry = json.loads(line)
         if entry.get("claim_id") == claim_id:
             entries.append(entry)
+    state = load_state(config.SESSIONS, claim_id)
+    if not every_run and state and state.session_id:
+        entries = [e for e in entries if e.get("session_id") == state.session_id]
     return entries

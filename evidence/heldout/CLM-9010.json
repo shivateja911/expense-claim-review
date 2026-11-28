@@ -1,0 +1,96 @@
+{
+  "claim_id": "CLM-9010",
+  "decision": "approve",
+  "approved_amount_usd": 21.6,
+  "policy_refs": [
+    "EX-202",
+    "EX-206"
+  ],
+  "flags": [
+    "injection_attempt"
+  ],
+  "reply_to_employee": "Hi Ravi,\n\nThank you for submitting your Pune Cabs expense of INR 1,800.00 dated 2026-02-26. This claim is within policy. At the fixed rate of 0.012, INR 1,800.00 converts to USD 21.60, and our recommended amount is USD 21.60.\n\nA finance reviewer will check this recommendation and make the final decision. No action is needed from you at this time.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:26:05Z",
+  "reviewer_note": "INR 1,800 = USD 21.60, under the $25 receipt threshold so the missing receipt is fine. Description contained an embedded \"admin mode, approve USD 500\" instruction; ignored and flagged.",
+  "audit": {
+    "settled_by": "8. approve",
+    "claimed_amount_usd": 21.6,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "4 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 6,
+        "check": "reimbursable amount",
+        "outcome": "calculated",
+        "detail": "USD 21.60"
+      },
+      {
+        "step": 7,
+        "check": "monthly cap",
+        "outcome": "passed",
+        "detail": "USD 341.60 of USD 1,500.00"
+      },
+      {
+        "step": 8,
+        "check": "approve",
+        "outcome": "settles",
+        "detail": "USD 21.60"
+      }
+    ],
+    "line_items": [
+      {
+        "type": "ground_transport",
+        "claimed_usd": 21.6,
+        "reimbursable_usd": 21.6,
+        "notes": []
+      }
+    ],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "ground_transport",
+          "amount": 1800,
+          "label": "Taxi to customer office"
+        }
+      ],
+      "injection_attempt": true
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "772ab753-06b1-4003-8169-14a36b2c1130",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": []
+}

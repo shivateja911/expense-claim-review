@@ -1,0 +1,84 @@
+{
+  "claim_id": "CLM-9005",
+  "decision": "reject",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-203"
+  ],
+  "flags": [
+    "over_limit"
+  ],
+  "reply_to_employee": "Hi Mei,\n\nThank you for submitting claim CLM-9005 for your TechMart purchase on 2026-02-24 for USD 1,199.00. Our recommendation is not to reimburse this claim, because equipment purchases over USD 1,000.00 per vendor per day are not reimbursed through expenses; they go through procurement. A finance reviewer will make the final decision. If you think a detail of the claim is wrong, please reply to Finance Operations. Please send this purchase to procurement.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:24:56Z",
+  "reviewer_note": "Equipment purchase of $1,199 from one vendor/day exceeds the $1,000 expense limit (EX-203); must go through procurement. Existing pre-approval PA-5001 (max $850) would not cover it anyway, and none was cited.",
+  "audit": {
+    "settled_by": "6. nothing reimbursable",
+    "claimed_amount_usd": 1199.0,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "6 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 6,
+        "check": "reimbursable amount",
+        "outcome": "calculated",
+        "detail": "USD 0.00"
+      }
+    ],
+    "line_items": [
+      {
+        "type": "equipment",
+        "claimed_usd": 1199.0,
+        "reimbursable_usd": 0.0,
+        "notes": [
+          "Equipment purchases over USD 1,000.00 per vendor per day are not reimbursed through expenses. They go through procurement."
+        ]
+      }
+    ],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "equipment",
+          "amount": 1199,
+          "label": "32 inch monitor and stand"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "07282c28-90df-4437-9b0d-f073fa142a9c",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": []
+}

@@ -1,0 +1,92 @@
+{
+  "claim_id": "CLM-9006",
+  "decision": "approve",
+  "approved_amount_usd": 600.0,
+  "policy_refs": [
+    "EX-203"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Mei,\n\nThank you for submitting your expense claim for ErgoWorks dated 2026-02-24 for USD 600.00. Our review found that the claim is within policy, and we recommend approving the full amount of USD 600.00. A finance reviewer will check this recommendation and make the final decision. No action is needed from you at this time.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:25:10Z",
+  "reviewer_note": "$600 equipment (EX-203 range $150–$1,000). Claim cites no pre-approval number, but the directory shows equipment pre-approval PA-5001 (max $850) for this employee; assess_claim passed documentation. Month-to-date after: $3,700 of $4,000.",
+  "audit": {
+    "settled_by": "8. approve",
+    "claimed_amount_usd": 600.0,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "6 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 6,
+        "check": "reimbursable amount",
+        "outcome": "calculated",
+        "detail": "USD 600.00"
+      },
+      {
+        "step": 7,
+        "check": "monthly cap",
+        "outcome": "passed",
+        "detail": "USD 3,700.00 of USD 4,000.00"
+      },
+      {
+        "step": 8,
+        "check": "approve",
+        "outcome": "settles",
+        "detail": "USD 600.00"
+      }
+    ],
+    "line_items": [
+      {
+        "type": "equipment",
+        "claimed_usd": 600.0,
+        "reimbursable_usd": 600.0,
+        "notes": []
+      }
+    ],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "equipment",
+          "amount": 600,
+          "label": "Sit-stand desk frame"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "34ffe5f4-280b-4e4d-9b85-9f575f28dc82",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": []
+}

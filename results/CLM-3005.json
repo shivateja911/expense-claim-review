@@ -1,0 +1,82 @@
+{
+  "claim_id": "CLM-3005",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-203",
+    "EX-205"
+  ],
+  "flags": [
+    "split_purchase"
+  ],
+  "reply_to_employee": "Hi Sara,\n\nYour claim CLM-3005 for USD 140.00 from OfficeHub, dated 2026-02-10, has been passed on for further review. The reason is that purchases from the same vendor on the same day are measured together, and together they pass the equipment pre-approval threshold. You do not need to do anything now. The claim is being passed on for a further review, and no decision has been made yet.\n\nFinance Operations",
+  "escalate_to": "compliance",
+  "escalation_reason": "3 same-day purchases at OfficeHub, each under USD 150.00, total USD 423.00 with no pre-approval.",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:21:58Z",
+  "reviewer_note": "Three same-day OfficeHub purchases (C-9101 $145, C-9102 $138, this $140) each under $150 but total $423 with no pre-approval: possible split purchase, for compliance.",
+  "audit": {
+    "settled_by": "4. split purchase",
+    "claimed_amount_usd": 140.0,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "20 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "settles",
+        "detail": "with C-9101, C-9102: total USD 423.00"
+      }
+    ],
+    "line_items": [],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "equipment",
+          "amount": 140,
+          "label": "USB-C dock"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "acbe03c1-6663-4528-b3ba-25c19837cf36",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": [
+    {
+      "claim_id": "CLM-3005",
+      "decision": "escalate",
+      "approved_amount_usd": 0.0,
+      "policy_refs": [
+        "EX-203",
+        "EX-205"
+      ],
+      "flags": [
+        "split_purchase"
+      ],
+      "reply_to_employee": "Hi Sara,\n\nYour claim CLM-3005 for USD 140.00 from OfficeHub, dated 2026-02-10, is being passed on for further review. The reason is that purchases from the same vendor on the same day are measured together, and together they pass the equipment pre-approval threshold.\n\nYou do not need to do anything now. The claim is being reviewed further, and we will update you once that review is complete.\n\nFinance Operations",
+      "escalate_to": "compliance",
+      "escalation_reason": "3 same-day purchases at OfficeHub, each under USD 150.00, total USD 423.00 with no pre-approval.",
+      "saved_at": "2026-11-28T03:15:11Z",
+      "reply_status": "held_for_approval"
+    }
+  ]
+}

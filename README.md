@@ -166,9 +166,24 @@ checks. The reply writer turns a short brief into the message.
 
 Change them with `CLAIMS_MODEL` and `CLAIMS_WRITER_MODEL`.
 
-**Measured cost of a typical claim:** _not measured yet._ Run `scripts/run_all.sh`, then copy the
-batch total from `results/summary.md` here and divide by ten. The cost is the SDK's own estimate
-(`total_cost_usd`).
+**Measured cost of a typical claim: about USD 0.033** (the ten samples cost USD 0.3294 in total;
+single claims ranged from USD 0.026 to 0.039, with 8 to 10 turns). A follow-up question cost
+USD 0.032 to 0.038. A follow-up that changed the decision cost USD 0.053. These are the SDK's own
+estimates (`total_cost_usd`) from the live run on the default models.
+
+## What is in `results/` and `evidence/`
+
+| Path | Content |
+|---|---|
+| `results/CLM-30xx.json`, `.reply.txt`, `summary.md` | Decision and draft reply for the ten sample claims, with a cost table |
+| `evidence/session_transcript.txt` | Review, follow-up, application fully stopped, second follow-up (CLM-3002) |
+| `evidence/tool_trace_CLM-3002.txt` | Tool-call trace for that review |
+| `evidence/followup_changes_decision.txt` | A follow-up that changes a saved decision (CLM-3006) |
+| `evidence/heldout/` | The agent's decisions on the ten extra claims |
+
+In the run that produced these files, `score.py` gave 50/50 on the samples, the extra claims scored
+50/50, and `check_policy.py` reported no problems on either set. That is one run per claim, and the
+extra claims were written alongside the rules, so it does not show accuracy on real unseen claims.
 
 ## Known limits
 
@@ -178,6 +193,10 @@ batch total from `results/summary.md` here and divide by ten. The cost is the SD
 - The reply guard matches wording patterns. A new paraphrase could get past it, which is why a person
   approves every reply. It only knows the names that appear in the records.
 - The prohibited-item, alcohol and injection text checks are English keyword lists.
+- The guard can also be too strict. In a live run it refused "No amount is recommended for
+  reimbursement" on a `needs_info` claim because it missed the "No". The writer reworded it.
+- Figures that the agent works out while answering a follow-up (such as the size of a reduction)
+  are the model's own arithmetic. Saved decisions and the replies' money amounts are checked by code.
 - This is a local, single-user tool. It has no logins, and the name given to `release` is not verified.
 
 ## Submission

@@ -1,0 +1,119 @@
+{
+  "claim_id": "CLM-3003",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-202",
+    "EX-205",
+    "EX-206"
+  ],
+  "flags": [
+    "over_limit",
+    "monthly_cap_exceeded"
+  ],
+  "reply_to_employee": "Hi Asha,\n\nThank you for your claim CLM-3003 for The Strand Hotel, London, dated 2026-02-17. The claimed GBP 795.00 converts to USD 1,033.50 at the fixed rate of 1.3, which is above the hotel limit of USD 320.00 per night, or USD 960.00 over 3 nights. Adding the reimbursable amount would also take you over your monthly reimbursement cap. The claim is being passed on for a decision, and you do not need to do anything now.\n\nFinance Operations",
+  "escalate_to": "manager",
+  "escalation_reason": "Month to date plus USD 960.00: USD 2,940.00 would exceed the L2 cap of USD 2,500.00.",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:21:28Z",
+  "reviewer_note": "Hotel GBP 795 = USD 1,033.50; capped at USD 960 (London 320/night x3). MTD 1,980 + 960 = 2,940 exceeds L2 cap 2,500, so manager decides.",
+  "audit": {
+    "settled_by": "7. monthly cap",
+    "claimed_amount_usd": 1033.5,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "13 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 6,
+        "check": "reimbursable amount",
+        "outcome": "calculated",
+        "detail": "USD 960.00"
+      },
+      {
+        "step": 7,
+        "check": "monthly cap",
+        "outcome": "settles",
+        "detail": "USD 2,940.00 would exceed the L2 cap of USD 2,500.00"
+      }
+    ],
+    "line_items": [
+      {
+        "type": "hotel",
+        "claimed_usd": 1033.5,
+        "reimbursable_usd": 960.0,
+        "notes": [
+          "The hotel limit here is USD 320.00 per night. Over 3 night(s) that allows USD 960.00."
+        ]
+      }
+    ],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "hotel",
+          "amount": 795,
+          "city": "London",
+          "nightly_rates": [
+            265,
+            265,
+            265
+          ],
+          "label": "The Strand Hotel, 3 nights"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "b40bd637-232f-4dbd-87e0-c509412785a5",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": [
+    {
+      "claim_id": "CLM-3003",
+      "decision": "escalate",
+      "approved_amount_usd": 0.0,
+      "policy_refs": [
+        "EX-202",
+        "EX-205",
+        "EX-206"
+      ],
+      "flags": [
+        "over_limit",
+        "monthly_cap_exceeded"
+      ],
+      "reply_to_employee": "Hi Asha,\n\nYour claim for The Strand Hotel, London, dated 2026-02-17, for GBP 795.00 has been passed to your manager for a decision. At the fixed rate of 1.3, GBP 795.00 converts to USD 1,033.50, which is above the hotel limit of USD 320.00 per night, or USD 960.00 over 3 night(s). Adding the reimbursable amount would also take you over your monthly reimbursement cap, so your manager has to decide. You do not need to do anything now.\n\nFinance Operations",
+      "escalate_to": "manager",
+      "escalation_reason": "Month to date plus USD 960.00: USD 2,940.00 would exceed the L2 cap of USD 2,500.00.",
+      "saved_at": "2026-11-28T03:14:42Z",
+      "reply_status": "held_for_approval"
+    }
+  ]
+}

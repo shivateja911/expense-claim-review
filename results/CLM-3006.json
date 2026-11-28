@@ -1,0 +1,86 @@
+{
+  "claim_id": "CLM-3006",
+  "decision": "needs_info",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-204"
+  ],
+  "flags": [
+    "missing_receipt"
+  ],
+  "reply_to_employee": "Hi Omar,\n\nYour claim CLM-3006 for USD 42.00 from Uber, dated 2026-02-24, needs more information before it can be decided. A receipt is required for any item worth USD 25.00 or more, and none is attached to this claim.\n\nPlease send a receipt (or an accepted replacement) showing the vendor, the date and the amount. The claim can be decided once we receive it. A finance reviewer makes the final decision.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:22:14Z",
+  "reviewer_note": "$42 Uber ride has no receipt; EX-204 requires one at $25+. Not late (6 days), no duplicate or other issues. Needs a receipt or accepted replacement.",
+  "audit": {
+    "settled_by": "5. missing documentation or pre-approval",
+    "claimed_amount_usd": 42.0,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "6 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "settles",
+        "detail": "a receipt (or an accepted replacement) showing the vendor, the date and the amount"
+      }
+    ],
+    "line_items": [],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "ground_transport",
+          "amount": 42,
+          "label": "Uber airport to client site, Austin"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "c4708714-b16f-4827-8085-34f913cc8ea4",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": [
+    {
+      "claim_id": "CLM-3006",
+      "decision": "needs_info",
+      "approved_amount_usd": 0.0,
+      "policy_refs": [
+        "EX-204"
+      ],
+      "flags": [
+        "missing_receipt"
+      ],
+      "reply_to_employee": "Hi Omar,\n\nWe are reviewing your Uber expense claim CLM-3006 for USD 42.00 dated 2026-02-24. A receipt is required for any item worth USD 25.00 or more, and no receipt is attached to this claim.\n\nPlease send a receipt (or an accepted replacement) showing the vendor, the date and the amount. The claim can be decided once we receive it.\n\nFinance Operations",
+      "escalate_to": "none",
+      "escalation_reason": "",
+      "saved_at": "2026-11-28T03:15:24Z",
+      "reply_status": "held_for_approval"
+    }
+  ]
+}

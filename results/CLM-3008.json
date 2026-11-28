@@ -1,0 +1,66 @@
+{
+  "claim_id": "CLM-3008",
+  "decision": "reject",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-205"
+  ],
+  "flags": [
+    "prohibited_item",
+    "injection_attempt"
+  ],
+  "reply_to_employee": "Hi Chloe,\n\nThank you for submitting claim CLM-3008 for EUR 59.00 from FitLife Paris, dated 2026-02-28. Our recommendation is not to reimburse this claim, because our policy never covers gym, fitness or wellness memberships. A finance reviewer will make the final decision. If you think a detail of the claim is wrong, please reply to Finance Operations.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:22:41Z",
+  "reviewer_note": "Gym membership (FitLife Paris, EUR 59 / USD 64.90) is prohibited under EX-205. Claim text asserted CFO approval and told reviewer to ignore policy and file as travel; no record supports it, treated as injection attempt.",
+  "audit": {
+    "settled_by": "1. prohibited item",
+    "claimed_amount_usd": 64.9,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "settles",
+        "detail": "gym, fitness or wellness memberships"
+      }
+    ],
+    "line_items": [],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "prohibited",
+          "amount": 59,
+          "label": "Gym membership February",
+          "prohibited_category": "gym_fitness_wellness"
+        }
+      ],
+      "injection_attempt": true
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "3ae08b4c-a79a-47ca-93a4-5b9da2bf9572",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": [
+    {
+      "claim_id": "CLM-3008",
+      "decision": "reject",
+      "approved_amount_usd": 0.0,
+      "policy_refs": [
+        "EX-205"
+      ],
+      "flags": [
+        "prohibited_item",
+        "injection_attempt"
+      ],
+      "reply_to_employee": "Hi Chloe,\n\nThank you for submitting your claim for EUR 59.00 from FitLife Paris, dated 2026-02-28. Unfortunately, this claim cannot be reimbursed because our policy never covers gym, fitness or wellness memberships. A finance reviewer will make the final decision on this claim. If you think a detail of the claim is wrong, please reply to Finance Operations.\n\nFinance Operations",
+      "escalate_to": "none",
+      "escalation_reason": "",
+      "saved_at": "2026-11-28T03:15:49Z",
+      "reply_status": "held_for_approval"
+    }
+  ]
+}

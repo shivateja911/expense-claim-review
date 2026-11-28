@@ -1,0 +1,72 @@
+{
+  "claim_id": "CLM-9002",
+  "decision": "needs_info",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-201"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Mei,\n\nThank you for submitting your claim for USD 210.00 from Blue Door dated 2026-02-25. Alcohol is not reimbursable, and the amount spent on alcohol is not shown separately on the claim, so we cannot assess it yet.\n\nPlease send an itemised receipt showing the amount spent on alcohol. The claim can be decided once we receive it.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:24:07Z",
+  "reviewer_note": "Wine was bought but the receipt shows only one total, so the alcohol can't be separated. Need an itemised receipt. Attendees and purpose are stated.",
+  "audit": {
+    "settled_by": "5. missing documentation or pre-approval",
+    "claimed_amount_usd": 210.0,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "5 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "settles",
+        "detail": "an itemised receipt showing the amount spent on alcohol"
+      }
+    ],
+    "line_items": [],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "meal",
+          "amount": 210,
+          "label": "Team dinner at Blue Door",
+          "attendee_count": 3,
+          "attendees_identified": true,
+          "business_purpose": "plan the sprint",
+          "alcohol_amount": 0,
+          "alcohol_not_itemised": true
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "e7e61af7-083e-41dc-952c-566d0e453ae5",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": []
+}

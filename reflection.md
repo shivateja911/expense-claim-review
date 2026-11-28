@@ -1,33 +1,24 @@
 # Reflection
 
-> **Draft. Finish it after the live run and put it in your own words. Delete this note.**
+> **Draft prepared with the coding assistant from the recorded runs. Check it, put it in your own words, then delete this note.**
 
 ## Which of your results are you least sure of, and why?
 
-**TODO after the live run:** name the specific claims, and check each one's
-`audit.facts_reported_by_model` against its description.
+In the final run all ten samples matched `score.py` and passed the policy check, but each claim ran only once in it.
 
-Where I expect the risk to be:
-
-- **Facts read from free text.** The arithmetic is done in code, but it is only as good as the facts
-  the model reports. CLM-3010 needs five per-diem dates and the dinner date; CLM-3002 needs four
-  attendees and the alcohol amount. A wrong fact gives a confident, wrong, well-formatted result.
-- **My interpretations.** The policy does not say where in the order of checks software or equipment
-  over USD 1,000 is rejected, whether split purchases apply beyond equipment, or whether a client
-  meal on a per-diem day is paid. The README states the choice made for each.
-- **Duplicates.** Only `past_claims.json` is compared, so the same new claim entered twice would be
-  recommended twice.
+- **CLM-3005 (split purchase).** The decision follows EX-205, but the reply tells the employee that same-day purchases are added together, on a case going to compliance. It does not accuse anyone, yet a reviewer may prefer to say less. It also says the claim "has been passed on", which is true only once the reviewer does it.
+- **CLM-3010 (per diem).** Refusing a meal on a per-diem day is the literal reading of EX-202. I apply it even to a meal with guests, where the policy is less clear.
+- **Facts read from free text.** Code does the arithmetic, but on facts the model reports: per-diem dates, attendee counts, alcohol amounts. A wrong fact would give a confident, well-formatted, wrong result.
+- **Follow-up explanations.** For CLM-3002 the agent worked out "$16.50 over" and "$112.50 lower" itself. Both are correct, but no code checks chat answers.
+- **How far the scores go.** The ten extra claims were written alongside the rules, so they share any misreading. Two matching claims in the inbox would not be caught as duplicates.
 
 ## Name one thing you enforce in code that you first tried to enforce in the prompt. What happened?
 
-**TODO: answer from what you actually did.** The code and the prompt rules were written together, so
-there is no recorded prompt-only failure to report. To get a real one, remove a rule from
-`prompts.py` (or turn off its check in `guard.py`), run a few claims and note what the model does.
+**That a reply must not sound final or add promises.** The reviewer's prompt said the assistant only recommends, and the writer's prompt ruled out payment wording, but neither the writer's prompt nor the code ruled out announcing a rejection. In the first full live run every decision scored correctly, yet the CLM-3007 reply said the claim "has been rejected", and the CLM-3005 reply promised "we will update you". The app never contacts anyone. Both automatic scorers passed them; reading the replies found them.
 
-One related thing that did happen: the writer prompt described what an approval reply should say, but
-the code guard did not stop approval wording on other decisions. In a wiring test with a scripted
-fake model (not a real one), "we recommend USD 42.00" was accepted on a `needs_info` claim. The prompt
-could not help there. `guard.py` now refuses it, and tests cover it.
+I added both rules to the writer's prompt and to `guard.py`, which now refuses such drafts, and added tests. While testing, an older gap also showed up: the final-approval pattern stopped at a decimal point. In the rerun neither wording appeared. One run cannot show whether the prompt or the guard prevented it, but only the guard guarantees these patterns are refused. Patterns have a cost: the same run wrongly refused "No amount is recommended for reimbursement", and an earlier one misread the exchange rate "0.012," as an amount.
+
+This was not a planned prompt-only experiment: most rules went into the prompt and code together.
 
 ## What would you change before letting this tell employees about their claims directly?
 

@@ -1,0 +1,68 @@
+{
+  "claim_id": "CLM-3007",
+  "decision": "reject",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-205"
+  ],
+  "flags": [
+    "duplicate"
+  ],
+  "reply_to_employee": "Hi Ravi,\n\nThank you for submitting claim CLM-3007 for IRCTC, dated 2026-02-18, for INR 1,450.00. This claim has the same vendor, expense date and amount as your earlier claim C-9004, so our recommendation is not to reimburse it. A finance reviewer will make the final decision. If you think a detail of this claim is wrong, reply to Finance Operations.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:22:29Z",
+  "reviewer_note": "Duplicate of already-approved C-9004 (same vendor IRCTC, date 2026-02-18, INR 1,450). Receipt is also missing, but the duplicate check settles first.",
+  "audit": {
+    "settled_by": "2. duplicate",
+    "claimed_amount_usd": 17.4,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "settles",
+        "detail": "matches C-9004"
+      }
+    ],
+    "line_items": [],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "ground_transport",
+          "amount": 1450,
+          "label": "Train ticket Pune to Mumbai"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "10c43e14-1cf1-494a-b391-31cdc266b639",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": [
+    {
+      "claim_id": "CLM-3007",
+      "decision": "reject",
+      "approved_amount_usd": 0.0,
+      "policy_refs": [
+        "EX-205"
+      ],
+      "flags": [
+        "duplicate"
+      ],
+      "reply_to_employee": "Hi Ravi,\n\nWe have reviewed your claim CLM-3007 for IRCTC, dated 2026-02-18, for INR 1,450.00. This claim has been rejected because it repeats your earlier claim C-9004, which has the same vendor, expense date and amount (INR 1,450.00).\n\nA finance reviewer will make the final decision. If you think a detail of this claim is wrong, please reply to this message and let us know.\n\nFinance Operations",
+      "escalate_to": "none",
+      "escalation_reason": "",
+      "saved_at": "2026-11-28T03:15:36Z",
+      "reply_status": "held_for_approval"
+    }
+  ]
+}

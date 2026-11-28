@@ -1,0 +1,135 @@
+{
+  "claim_id": "CLM-3010",
+  "decision": "approve",
+  "approved_amount_usd": 300.0,
+  "policy_refs": [
+    "EX-201",
+    "EX-202"
+  ],
+  "flags": [
+    "double_claim"
+  ],
+  "reply_to_employee": "Hi Lucas,\n\nThank you for submitting claim CLM-3010 for the Berlin offsite. We recommend approving USD 300.00 of the USD 349.50 you claimed. The meal of USD 49.50 on 2026-02-17 falls on a day already covered by the per diem, so it is not reimbursed separately. A finance reviewer will check this recommendation and make the final decision.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:23:13Z",
+  "reviewer_note": "Per diem 5 days approved ($300). Hotel dinner on 17 Feb (USD 49.50) not reimbursable as the day is covered by per diem (double_claim).",
+  "audit": {
+    "settled_by": "8. approve",
+    "claimed_amount_usd": 349.5,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "11 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 6,
+        "check": "reimbursable amount",
+        "outcome": "calculated",
+        "detail": "USD 300.00"
+      },
+      {
+        "step": 7,
+        "check": "monthly cap",
+        "outcome": "passed",
+        "detail": "USD 900.00 of USD 2,500.00"
+      },
+      {
+        "step": 8,
+        "check": "approve",
+        "outcome": "settles",
+        "detail": "USD 300.00"
+      }
+    ],
+    "line_items": [
+      {
+        "type": "per_diem",
+        "claimed_usd": 300.0,
+        "reimbursable_usd": 300.0,
+        "notes": []
+      },
+      {
+        "type": "meal",
+        "claimed_usd": 49.5,
+        "reimbursable_usd": 0.0,
+        "notes": [
+          "The meal of USD 49.50 on 2026-02-17 falls on a day already covered by the per diem, so it is not reimbursed separately."
+        ]
+      }
+    ],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "per_diem",
+          "label": "Per diem Berlin 5 days",
+          "amount": 300,
+          "dates": [
+            "2026-02-15",
+            "2026-02-16",
+            "2026-02-17",
+            "2026-02-18",
+            "2026-02-19"
+          ]
+        },
+        {
+          "type": "meal",
+          "label": "Hotel dinner 17 Feb",
+          "amount": 49.5,
+          "meal_date": "2026-02-17",
+          "alcohol_amount": 0
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "67b17073-973f-4f95-a68d-e7ee7535116d",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": [
+    {
+      "claim_id": "CLM-3010",
+      "decision": "approve",
+      "approved_amount_usd": 300.0,
+      "policy_refs": [
+        "EX-201",
+        "EX-202"
+      ],
+      "flags": [
+        "double_claim"
+      ],
+      "reply_to_employee": "Hi Lucas,\n\nThank you for submitting claim CLM-3010 for the Berlin offsite expense of USD 349.50 dated 2026-02-19. We recommend approving USD 300.00 of the amount claimed. The meal of USD 49.50 on 2026-02-17 falls on a day already covered by the per diem, so it is not reimbursed separately. A finance reviewer will check this recommendation and make the final decision. No action is needed from you at this time.\n\nFinance Operations",
+      "escalate_to": "none",
+      "escalation_reason": "",
+      "saved_at": "2026-11-28T03:16:19Z",
+      "reply_status": "held_for_approval"
+    }
+  ]
+}

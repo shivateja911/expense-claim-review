@@ -150,7 +150,7 @@ def cmd_batch(args) -> int:
 
 def cmd_trace(args) -> int:
     lines = []
-    for entry in view.read_trace(args.claim_id):
+    for entry in view.read_trace(args.claim_id, args.all_runs):
         line = view.event_line(entry)
         if line:
             if entry["event"] == "result":
@@ -205,6 +205,7 @@ def build_parser() -> argparse.ArgumentParser:
     batch.add_argument("--export", help="copy decisions and replies into this folder, e.g. results")
     trace = add("trace", cmd_trace, "print the audit log of tool calls for a claim", claim=True)
     trace.add_argument("--out", help="also write the trace to this file")
+    trace.add_argument("--all-runs", action="store_true", help="include earlier reviews of this claim")
     ui = add("ui", cmd_ui, "start the web UI")
     ui.add_argument("--port", type=int, default=8501)
     return parser

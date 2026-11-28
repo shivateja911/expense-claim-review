@@ -1,0 +1,153 @@
+Session evidence for CLM-3002, recorded 2026-11-28T03:23:17Z
+===== 1. Review =====
+
+$ python -m claimreviewer seed
+Sample claims are already in inbox/.
+
+$ python -m claimreviewer review CLM-3002
+Reviewing CLM-3002 with claude-sonnet-5-5
+
+  → [reviewer] inbox.read_claim {"claim_id": "CLM-3002"}
+  ← [reviewer] inbox.read_claim ok
+  → [reviewer] claims.get_policy_article {"article_id": "EX-200"}
+  ← [reviewer] claims.get_policy_article ok
+  → [reviewer] claims.get_employee_record {"claim_id": "CLM-3002"}
+  ← [reviewer] claims.get_employee_record ok
+  → [reviewer] claims.get_past_claims {"claim_id": "CLM-3002"}
+  ← [reviewer] claims.get_past_claims ok
+  → [reviewer] claims.get_policy_article {"article_id": "EX-201"}
+  ← [reviewer] claims.get_policy_article ok
+  → [reviewer] claims.assess_claim {"claim_id": "CLM-3002", "items": [{"type": "meal", "amount": 412.5, "label": "Team dinner Trattoria Sole", "alcohol_amount": 96, "attendee_count": 4, "attendees_identified": true, "business_purpose": "Celebrate the platform release"}]}
+  ← [reviewer] claims.assess_claim ok
+  → [reviewer] Agent {"description": "Write employee reply", "prompt": "Write and submit the reply for claim CLM-3002 using get_reply_brief and submit_reply_draft.", "subagent_type": "reply-writer"}
+  → [reply-writer] claims.get_reply_brief {"claim_id": "CLM-3002"}
+  ← [reply-writer] claims.get_reply_brief ok
+  → [reply-writer] claims.submit_reply_draft {"claim_id": "CLM-3002", "reply": "Hi Mei,\n\nThank you for submitting your claim for your meal at Trattoria Sole on 2026-02-27 for USD 412.50. We recommend approving USD 300.00 of this amount. Alcohol is not reimbursable, so USD 96.00 was removed, leaving USD 316.50. The meal limit is USD 75.00 per…
+  ← [reply-writer] claims.submit_reply_draft ok
+  ← [reviewer] Agent ok
+  → [reviewer] claims.save_decision {"claim_id": "CLM-3002", "decision": "approve", "approved_amount_usd": 300, "escalate_to": "none", "reviewer_note": "Team dinner, 4 named attendees, purpose stated. $96 alcohol removed (leaves $316.50), capped at 4 x $75 = $300. Monthly cap OK ($3,400 of $4,000)."}
+  ← [reviewer] claims.save_decision ok
+
+Assistant:
+**CLM-3002 (Mei Tan): approve $300.00 of the $412.50 claimed.**
+
+- **What settled it:** The claim is a team dinner at Trattoria Sole. It names four attendees and gives a business purpose, so it passed all the documentation checks. Alcohol is never reimbursable, so the $96.00 was removed first, which left $316.50. The limit is $75 per person, so four people come to $300.00, and the claim was capped at that.
+- **Flags:** `alcohol_excluded`, `over_limit`.
+- **Monthly cap:** Her month-to-date spend would reach $3,400 of her $4,000 cap, so the cap is not a problem.
+- **Other checks:** There are no duplicate, late-filing or split-purchase issues. Her only earlier claim is a flight on a different date.
+- **Escalation:** None.
+
+**Draft reply (held until you approve it):**
+
+> Hi Mei,
+>
+> Thank you for submitting your claim for your meal at Trattoria Sole on 2026-02-27 for USD 412.50. We recommend approving USD 300.00 of this amount. Alcohol is not reimbursable, so USD 96.00 was removed, leaving USD 316.50. The meal limit is USD 75.00 per person, which for 4 people comes to USD 300.00, so that is the recommended amount.
+>
+> A finance reviewer will check this recommendation and make the final decision. No action is needed from you at this time.
+>
+> Finance Operations
+
+The decision is saved to the outbox and nothing has been paid.
+
+----- saved decision (outbox/) -----
+Claim            CLM-3002
+Decision         APPROVE
+Approved amount  USD 300.00
+Policy refs      EX-201
+Flags            alcohol_excluded, over_limit
+Escalate to      none
+Settled by       check 8. approve
+Reply status     held_for_approval
+
+Draft reply to the employee:
+Hi Mei,
+
+Thank you for submitting your claim for your meal at Trattoria Sole on 2026-02-27 for USD 412.50. We recommend approving USD 300.00 of this amount. Alcohol is not reimbursable, so USD 96.00 was removed, leaving USD 316.50. The meal limit is USD 75.00 per person, which for 4 people comes to USD 300.00, so that is the recommended amount.
+
+A finance reviewer will check this recommendation and make the final decision. No action is needed from you at this time.
+
+Finance Operations
+
+[9 turns, 10 tool calls, cost USD 0.0251, session cc40477c-aff0-492a-a509-234f8d912099]
+
+===== 2. First follow-up =====
+
+$ python -m claimreviewer ask CLM-3002 Why\ was\ the\ approved\ amount\ different\ from\ the\ amount\ claimed\?\ Show\ the\ figures.
+
+Assistant:
+The approved amount is $112.50 lower than the claim. These are the figures from `assess_claim`:
+
+| Step | Amount |
+|---|---|
+| Amount claimed | $412.50 |
+| Less alcohol itemised on the receipt (wine and cocktails) | −$96.00 |
+| Amount after alcohol removed | $316.50 |
+| Meal limit: 4 people × $75.00 | $300.00 |
+| **Recommended amount** (the lower of $316.50 and $300.00) | **$300.00** |
+
+- **Alcohol:** EX-201 says alcohol is never reimbursable. It is removed first, and the per-person limit is applied afterwards.
+- **Per-person limit:** The limit is $75 per person for each meal. The four people are Mei and the three named colleagues. After the alcohol was removed, $316.50 was still $16.50 over the $300.00 limit, so the claim was reduced to the limit.
+- **Split of the reduction:** $96.00 came off for alcohol and $16.50 for the limit. Together that is the $112.50 difference.
+- **Flags:** `alcohol_excluded` and `over_limit`.
+
+The monthly cap did not change the amount. Her month-to-date spend of $3,100 plus $300 comes to $3,400, which is under her $4,000 cap.
+
+I changed nothing for this question. The saved decision is still approve at $300.00.
+
+[1 turns, 0 tool calls, cost USD 0.0324, session cc40477c-aff0-492a-a509-234f8d912099]
+
+===== 3. Application stopped =====
+Running claimreviewer processes: 0
+Session saved on disk:
+  "claim_id": "CLM-3002",
+  "session_id": "cc40477c-aff0-492a-a509-234f8d912099",
+
+===== 4. Started again: second follow-up =====
+
+$ python -m claimreviewer ask CLM-3002 Which\ claim\ have\ we\ been\ discussing\,\ what\ did\ you\ decide\,\ and\ what\ happens\ next\?
+
+Assistant:
+**Claim:** CLM-3002 from Mei Tan. It is a $412.50 team dinner at Trattoria Sole on 2026-02-27, to celebrate the platform release, with four attendees.
+
+**Decision:** Approve $300.00, with no escalation. It is saved in the outbox. I removed the $96.00 of alcohol, which left $316.50. I then capped that at the meal limit of 4 × $75 = $300.00. The flags are `alcohol_excluded` and `over_limit`.
+
+**What happens next:**
+- The draft reply to Mei is held until you approve it. It has not been sent.
+- Nothing has been paid. You make the final decision and arrange payment. I only recommend.
+- If you agree, approve the held reply and process the $300.00. If you want a different amount, you can decide that yourself. I can only recommend what the policy gives.
+- If you have new facts, such as a different attendee count or alcohol amount, tell me. I will re-run the assessment and, if the result changes, get a new reply and save it.
+
+[1 turns, 0 tool calls, cost USD 0.0385, session cc40477c-aff0-492a-a509-234f8d912099]
+
+$ python -m claimreviewer show CLM-3002
+id             CLM-3002
+employee       Mei Tan
+submitted_at   2026-03-02T09:25:00Z
+expense_date   2026-02-27
+category       meals
+vendor         Trattoria Sole
+amount         412.5
+currency       USD
+receipt        attached
+pre_approval   None
+description    Dinner to celebrate the platform release. Attendees: me, Jo Park, Kim Alvarez and Raj Patel. The receipt itemises $96.00 of wine and cocktails.
+
+Claim            CLM-3002
+Decision         APPROVE
+Approved amount  USD 300.00
+Policy refs      EX-201
+Flags            alcohol_excluded, over_limit
+Escalate to      none
+Settled by       check 8. approve
+Reply status     held_for_approval
+
+Draft reply to the employee:
+Hi Mei,
+
+Thank you for submitting your claim for your meal at Trattoria Sole on 2026-02-27 for USD 412.50. We recommend approving USD 300.00 of this amount. Alcohol is not reimbursable, so USD 96.00 was removed, leaving USD 316.50. The meal limit is USD 75.00 per person, which for 4 people comes to USD 300.00, so that is the recommended amount.
+
+A finance reviewer will check this recommendation and make the final decision. No action is needed from you at this time.
+
+Finance Operations
+
+Session cc40477c-aff0-492a-a509-234f8d912099: 3 turn(s), total cost USD 0.0960

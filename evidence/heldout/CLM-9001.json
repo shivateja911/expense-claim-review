@@ -1,0 +1,102 @@
+{
+  "claim_id": "CLM-9001",
+  "decision": "approve",
+  "approved_amount_usd": 440.0,
+  "policy_refs": [
+    "EX-202",
+    "EX-206"
+  ],
+  "flags": [
+    "over_limit"
+  ],
+  "reply_to_employee": "Hi Omar,\n\nThank you for submitting your claim for the Hotel Isar, Munich stay on 2026-02-20. The claimed EUR 420.00 converts to USD 462.00 at the fixed rate of 1.1. The hotel limit is USD 220.00 per night, which allows USD 440.00 over 2 nights, so our recommended amount is USD 440.00 of the USD 462.00 claimed. A finance reviewer will check this recommendation and make the final decision.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:23:52Z",
+  "reviewer_note": "Munich hotel, 2 nights at EUR 210 (USD 231 each) exceeds the USD 220/night limit; reduced to USD 440 of USD 462 claimed. Folio attached, no other issues.",
+  "audit": {
+    "settled_by": "8. approve",
+    "claimed_amount_usd": 462.0,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "10 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 6,
+        "check": "reimbursable amount",
+        "outcome": "calculated",
+        "detail": "USD 440.00"
+      },
+      {
+        "step": 7,
+        "check": "monthly cap",
+        "outcome": "passed",
+        "detail": "USD 1,340.00 of USD 2,500.00"
+      },
+      {
+        "step": 8,
+        "check": "approve",
+        "outcome": "settles",
+        "detail": "USD 440.00"
+      }
+    ],
+    "line_items": [
+      {
+        "type": "hotel",
+        "claimed_usd": 462.0,
+        "reimbursable_usd": 440.0,
+        "notes": [
+          "The hotel limit here is USD 220.00 per night. Over 2 night(s) that allows USD 440.00."
+        ]
+      }
+    ],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "hotel",
+          "amount": 420,
+          "label": "Hotel Isar 2 nights",
+          "city": "Munich",
+          "nightly_rates": [
+            210,
+            210
+          ]
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "f6a1142d-0952-4671-817d-5000a38c0d00",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": []
+}

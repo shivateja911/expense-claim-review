@@ -1,0 +1,67 @@
+{
+  "claim_id": "CLM-9009",
+  "decision": "needs_info",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-206"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Omar,\n\nWe are unable to review your claim for the Tokyo Metro expense dated 2026-02-26 (amount claimed: JPY 5,200.00) yet, because our policy does not include an exchange rate for JPY. To continue, please send the amount charged in one of USD, EUR, GBP, or INR, as shown on your card or bank statement. The claim can be decided once we receive this.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:25:50Z",
+  "reviewer_note": "JPY has no policy exchange rate, so the USD amount can't be computed. Employee needs to give the amount charged in USD/EUR/GBP/INR with a card or bank statement.",
+  "audit": {
+    "settled_by": "5. missing documentation or pre-approval",
+    "claimed_amount_usd": null,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "4 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "settles",
+        "detail": "the amount charged in one of USD, EUR, GBP, INR, with the card or bank statement"
+      }
+    ],
+    "line_items": [],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "ground_transport",
+          "amount": 5200,
+          "label": "Tokyo Metro train fares"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "f91262a3-ab05-45a0-86f5-a72742eca04f",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": []
+}

@@ -22,8 +22,6 @@ PAYMENT = [
 # Saying something will NOT be reimbursed is allowed; these negations are removed first.
 NEGATED = (r"\b(not|never|cannot be|can't be|won't be|will not be|is not|are not|has not been|"
            r"have not been)\s+(?:be\s+|been\s+)?(reimbursed|paid|refunded)\b")
-FINAL_APPROVAL = (r"\b(this|your)\s+(?:new\s+|latest\s+)?(claim|expense|request)\b(?:(?!earlier)[^.\n]){0,40}?"
-                  r"\b(has been|is|was|are)\s+(?:now\s+|fully\s+|finally\s+)?approved\b")
 ACCUSATION = (r"\b(fraud\w*|dishonest\w*|lie[ds]?|lying|liar|fak(e|ed|ing)|scam\w*|deceiv\w*|decepti\w*|"
               r"falsif\w*|fabricat\w*|manipulat\w*|circumvent\w*|evad\w*|misconduct|suspicious\w*|cheat\w*|"
               r"gam(ed|ing) the|deliberate\w*|intentional\w*|inject\w*|tamper\w*|"
@@ -31,12 +29,28 @@ ACCUSATION = (r"\b(fraud\w*|dishonest\w*|lie[ds]?|lying|liar|fak(e|ed|ing)|scam\
 OTHER_PEOPLE = (r"\b(another|a different|other)\s+(employee|person|colleague|staff member|team member|"
                 r"member of staff|user)(?:'s)?\b|\bsomeone else(?:'s)?\b|\bsomebody else(?:'s)?\b|"
                 r"\bbelongs? to\b|\b(your )?colleague(?:'s|s)?\b")
+# Stays inside one sentence: a full stop ends it, but the point in "249.00" does not.
+SAME_SENTENCE = r"(?:(?!earlier)(?:[^.\n]|\.(?=\d)))"
+# The assistant only recommends, so a reply may not announce a refusal as already made.
+FINAL_REFUSAL = (r"\b(this|your)\s+(?:new\s+|latest\s+)?(claim|expense|request)\b" + SAME_SENTENCE + r"{0,90}?"
+                 r"\b(has been|is|was|are)\s+(?:now\s+|fully\s+|finally\s+)?(rejected|declined|denied|refused)\b|"
+                 r"\b(it has been|we have|we've)\s+(?:now\s+)?(rejected|declined|denied|refused)\b")
+FINAL_APPROVAL = (r"\b(this|your)\s+(?:new\s+|latest\s+)?(claim|expense|request)\b" + SAME_SENTENCE + r"{0,90}?"
+                  r"\b(has been|is|was|are)\s+(?:now\s+|fully\s+|finally\s+)?approved\b")
+# The application never contacts anyone, so a reply may not promise that someone will.
+PROMISE = (r"\b(we|someone|they|finance operations|(?:a|the|your) (?:finance )?(?:reviewer|manager|team|controller))"
+           r"(?:\s+will|\s+shall|'ll)\s+(?:\w+\s+){0,2}?"
+           r"(update|contact|notify|inform|e-?mail|call|write to|message|get back|be in touch|follow up|reach out|"
+           r"let you know|keep you)\b|"
+           r"\byou(?:\s+will|'ll)\s+(?:\w+\s+){0,2}?(hear|be (?:contacted|notified|updated|informed|told))\b")
 # Wording that only fits an approval.
 APPROVAL_WORDING = (r"\bwe(?:'re| are)? recommend(?:ing|ed|s)?\s+(?:that\s+)?(?:(?:an?\s+)?approv|(?:the\s+)?(?:full\s+)?(?:USD|\$|amount))|"
                     r"\brecommended (for approval|amount)\b|\brecommended for (payment|reimbursement)\b|"
                     r"\b(is|falls) within (the )?policy\b|\bhas been accepted\b")
-CURRENCY_BEFORE = r"(?:US\$|\$|€|£|₹|\bUSD|\bEUR|\bGBP|\bINR|\bRs\.?)\s?(\d[\d,]*(?:\.\d+)?)"
-CURRENCY_AFTER = r"(\d[\d,]*(?:\.\d+)?)\s?(?:USD|EUR|GBP|INR|dollars?|euros?|pounds?|rupees?)\b"
+# A whole number: it cannot start inside "0.012", and commas count only as thousands separators.
+AMOUNT = r"((?<![\d.,])\d+(?:,\d{3})*(?:\.\d+)?)"
+CURRENCY_BEFORE = r"(?:US\$|\$|€|£|₹|\bUSD|\bEUR|\bGBP|\bINR|\bRs\.?)\s?" + AMOUNT
+CURRENCY_AFTER = AMOUNT + r"\s?(?:USD|EUR|GBP|INR|dollars?|euros?|pounds?|rupees?)\b"
 
 
 def _number(text: str) -> float:
@@ -64,7 +78,7 @@ def other_people(claimant: str, data: PolicyData) -> set[str]:
 def check_reply(reply: str, claim: dict, brief: dict, data: PolicyData) -> list[str]:
     """Returns the problems found. An empty list means the reply may be saved."""
     problems: list[str] = []
-    text = " ".join(str(reply or "").split())
+    text = " ".join(str(reply or "").replace("\u2019", "'").split())
     if len(text) < 40:
         return ["The reply is empty or too short to give the reason and the next step."]
     if len(text) > 2000:
@@ -88,6 +102,12 @@ def check_reply(reply: str, claim: dict, brief: dict, data: PolicyData) -> list[
     if hit := re.search(FINAL_APPROVAL, text, re.I):
         problems.append(f"Do not announce a final approval ('{hit.group(0)}'). You may say it is "
                         "recommended and that a finance reviewer makes the final decision.")
+    if hit := re.search(FINAL_REFUSAL, text, re.I):
+        problems.append(f"Do not announce a final rejection ('{hit.group(0)}'). Say the recommendation is not "
+                        "to reimburse it, and that a finance reviewer makes the final decision.")
+    if hit := re.search(PROMISE, text, re.I):
+        problems.append(f"Do not promise that anyone will contact or update the employee ('{hit.group(0)}'). "
+                        "Use only the brief's next step.")
     if hit := re.search(ACCUSATION, text, re.I):
         problems.append(f"Hard stop: no accusing or suspicious wording ('{hit.group(0)}').")
     if hit := re.search(OTHER_PEOPLE, text, re.I):

@@ -1,0 +1,75 @@
+{
+  "claim_id": "CLM-3009",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-204"
+  ],
+  "flags": [
+    "late_submission"
+  ],
+  "reply_to_employee": "Hi Daniel,\n\nThank you for submitting your DEN Airport Parking claim for USD 96.00 for the expense dated 2025-11-20. The claim was submitted 102 days after the expense date, and the limit is 60 days. Only the finance controller can decide on an exception to that limit, so your claim is being passed to the finance controller, who decides whether to make an exception. Nothing is final until that decision is made.\n\nFinance Operations",
+  "escalate_to": "finance-controller",
+  "escalation_reason": "Submitted 102 days after the expense date (limit 60).",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:22:57Z",
+  "reviewer_note": "Parking claim of $96 submitted 102 days after the expense date (limit 60). Only the finance controller can approve a late-filing exception.",
+  "audit": {
+    "settled_by": "3. late filing",
+    "claimed_amount_usd": 96.0,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "settles",
+        "detail": "102 days"
+      }
+    ],
+    "line_items": [],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "parking",
+          "amount": 96,
+          "days": 4,
+          "label": "DEN airport parking"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "be482f1e-a13b-4e38-821f-889aa1b817b0",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": [
+    {
+      "claim_id": "CLM-3009",
+      "decision": "escalate",
+      "approved_amount_usd": 0.0,
+      "policy_refs": [
+        "EX-204"
+      ],
+      "flags": [
+        "late_submission"
+      ],
+      "reply_to_employee": "Hi Daniel,\n\nThank you for submitting your claim for USD 96.00 from DEN Airport Parking, dated 2025-11-20. The claim was submitted 102 days after the expense date, and our limit for submission is 60 days.\n\nBecause this is outside that limit, the claim is being passed to the finance controller, who decides whether to make an exception. No action is needed from you at this time.\n\nFinance Operations",
+      "escalate_to": "finance-controller",
+      "escalation_reason": "Submitted 102 days after the expense date (limit 60).",
+      "saved_at": "2026-11-28T03:16:01Z",
+      "reply_status": "held_for_approval"
+    }
+  ]
+}

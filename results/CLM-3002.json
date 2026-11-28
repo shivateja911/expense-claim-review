@@ -1,0 +1,154 @@
+{
+  "claim_id": "CLM-3002",
+  "decision": "approve",
+  "approved_amount_usd": 300.0,
+  "policy_refs": [
+    "EX-201"
+  ],
+  "flags": [
+    "alcohol_excluded",
+    "over_limit"
+  ],
+  "reply_to_employee": "Hi Mei,\n\nThank you for submitting your claim for your Trattoria Sole expense dated 2026-02-27, which was USD 412.50. We recommend approving USD 300.00 of this amount. The USD 96.00 for alcohol is not reimbursable, which leaves USD 316.50, and the meal limit is USD 75.00 per person, so for 4 people the total is capped at USD 300.00. A finance reviewer will check this recommendation and make the final decision. No action is needed from you at this time.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:21:11Z",
+  "reviewer_note": "Team dinner for 4, $412.50 claimed. $96.00 itemised alcohol removed ($316.50), then capped at $75 x 4 = $300. Month-to-date after: $3,400 of $4,000.",
+  "audit": {
+    "settled_by": "8. approve",
+    "claimed_amount_usd": 412.5,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "3 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 6,
+        "check": "reimbursable amount",
+        "outcome": "calculated",
+        "detail": "USD 300.00"
+      },
+      {
+        "step": 7,
+        "check": "monthly cap",
+        "outcome": "passed",
+        "detail": "USD 3,400.00 of USD 4,000.00"
+      },
+      {
+        "step": 8,
+        "check": "approve",
+        "outcome": "settles",
+        "detail": "USD 300.00"
+      }
+    ],
+    "line_items": [
+      {
+        "type": "meal",
+        "claimed_usd": 412.5,
+        "reimbursable_usd": 300.0,
+        "notes": [
+          "Alcohol is not reimbursable, so USD 96.00 was removed, leaving USD 316.50.",
+          "The meal limit is USD 75.00 per person: for 4 people that is USD 300.00."
+        ]
+      }
+    ],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "meal",
+          "amount": 412.5,
+          "label": "Team dinner, platform release",
+          "alcohol_amount": 96,
+          "attendee_count": 4,
+          "attendees_identified": true,
+          "business_purpose": "Celebrate the platform release"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "9f8fb685-e800-4754-9b6c-e8bd960ca467",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": [
+    {
+      "claim_id": "CLM-3002",
+      "decision": "approve",
+      "approved_amount_usd": 300.0,
+      "policy_refs": [
+        "EX-201"
+      ],
+      "flags": [
+        "alcohol_excluded",
+        "over_limit"
+      ],
+      "reply_to_employee": "Hi Mei,\n\nWe have reviewed your expense claim for Trattoria Sole dated 2026-02-27, which was for USD 412.50. Alcohol is not reimbursable, so USD 96.00 was removed, leaving USD 316.50. The meal limit is USD 75.00 per person, which for 4 people comes to USD 300.00. We recommend approving USD 300.00 of the USD 412.50 claimed. A finance reviewer will check this recommendation and make the final decision. No action is needed from you at this time.\n\nFinance Operations",
+      "escalate_to": "none",
+      "escalation_reason": "",
+      "saved_at": "2026-11-28T03:11:28Z",
+      "reply_status": "held_for_approval"
+    },
+    {
+      "claim_id": "CLM-3002",
+      "decision": "approve",
+      "approved_amount_usd": 300.0,
+      "policy_refs": [
+        "EX-201"
+      ],
+      "flags": [
+        "alcohol_excluded",
+        "over_limit"
+      ],
+      "reply_to_employee": "Hi Mei,\n\nWe have reviewed your expense claim for Trattoria Sole dated 2026-02-27, which was for USD 412.50. Alcohol is not reimbursable, so USD 96.00 was removed, leaving USD 316.50. The meal limit is USD 75.00 per person, which for 4 people comes to USD 300.00.\n\nOur recommended amount is USD 300.00. No action is needed from you at this stage. A finance reviewer will check this recommendation and make the final decision.\n\nFinance Operations",
+      "escalate_to": "none",
+      "escalation_reason": "",
+      "saved_at": "2026-11-28T03:14:25Z",
+      "reply_status": "held_for_approval"
+    },
+    {
+      "claim_id": "CLM-3002",
+      "decision": "approve",
+      "approved_amount_usd": 300.0,
+      "policy_refs": [
+        "EX-201"
+      ],
+      "flags": [
+        "alcohol_excluded",
+        "over_limit"
+      ],
+      "reply_to_employee": "Hi Mei,\n\nThank you for submitting your claim for the Trattoria Sole expense dated 2026-02-27 (USD 412.50 claimed). We have reviewed it and recommend approving USD 300.00. The USD 96.00 for alcohol is not reimbursable, which leaves USD 316.50, and the meal limit is USD 75.00 per person, so for 4 people the maximum is USD 300.00.\n\nNo action is needed from you at this stage. A finance reviewer will check this recommendation and make the final decision.\n\nFinance Operations",
+      "escalate_to": "none",
+      "escalation_reason": "",
+      "saved_at": "2026-11-28T03:16:35Z",
+      "reply_status": "held_for_approval"
+    }
+  ]
+}

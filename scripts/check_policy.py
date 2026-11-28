@@ -21,6 +21,8 @@ FLAGS = set(re.findall(r"`(\w+)`", (DATA / "expense_policy.md").read_text().spli
 HARD_STOPS = {
     "payment promise": r"(has|have|will|was|were)\s+(been\s+|be\s+)?(paid|reimbursed)(?<!not be reimbursed)"
                        r"|payment (on|by)|paid (on|by)|approved for payment|payroll",
+    "announces a final rejection": r"claim(?:[^.\n]|\.(?=\d)){0,90}\b(has been|is|was) (rejected|declined|denied)|we have (rejected|declined)",
+    "promises contact": r"\b(we|someone) (will|shall) (\w+ )?(update|contact|notify|inform|email|let you know|be in touch|get back)",
     "accusation": r"\b(fraud\w*|dishonest\w*|lying|fake|scam)\b",
 }
 

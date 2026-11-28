@@ -1,0 +1,46 @@
+{
+  "claim_id": "CLM-9007",
+  "decision": "reject",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-205"
+  ],
+  "flags": [
+    "prohibited_item"
+  ],
+  "reply_to_employee": "Hi Chloe,\n\nThank you for submitting your expense claim for EUR 35.00 from Ville de Paris, dated 2025-10-01. We recommend not reimbursing this claim because the policy never reimburses fines and penalties. A finance reviewer will make the final decision. If you think a detail of the claim is wrong, reply to Finance Operations.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:25:24Z",
+  "reviewer_note": "Parking fine (EUR 35 / USD 38.50) is a fine or penalty, never reimbursable under EX-205. Settled at check 1, so lateness and missing receipt were not evaluated.",
+  "audit": {
+    "settled_by": "1. prohibited item",
+    "claimed_amount_usd": 38.5,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "settles",
+        "detail": "fines and penalties"
+      }
+    ],
+    "line_items": [],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "prohibited",
+          "amount": 35,
+          "label": "Parking fine",
+          "prohibited_category": "fine_or_penalty"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "cf84460e-e31b-4d5a-ac58-d4bd75a24631",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": []
+}

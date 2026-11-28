@@ -1,0 +1,93 @@
+{
+  "claim_id": "CLM-9003",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-202",
+    "EX-205"
+  ],
+  "flags": [
+    "monthly_cap_exceeded"
+  ],
+  "reply_to_employee": "Hi Sara,\n\nYour claim for USD 180.00 from Nordic Inn, Oslo, dated 2026-02-22, could not be settled automatically. Adding the reimbursable amount would take you over your monthly reimbursement cap, so the decision needs your manager's review. The claim is being passed to your manager for a decision. You do not need to do anything now.\n\nFinance Operations",
+  "escalate_to": "manager",
+  "escalation_reason": "Month to date plus USD 180.00: USD 1,530.00 would exceed the L1 cap of USD 1,500.00.",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:24:25Z",
+  "reviewer_note": "Hotel USD 180 is within the USD 220 limit and documented, but month-to-date 1,350 + 180 = 1,530 exceeds the L1 cap of 1,500. Manager must decide.",
+  "audit": {
+    "settled_by": "7. monthly cap",
+    "claimed_amount_usd": 180.0,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "8 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 6,
+        "check": "reimbursable amount",
+        "outcome": "calculated",
+        "detail": "USD 180.00"
+      },
+      {
+        "step": 7,
+        "check": "monthly cap",
+        "outcome": "settles",
+        "detail": "USD 1,530.00 would exceed the L1 cap of USD 1,500.00"
+      }
+    ],
+    "line_items": [
+      {
+        "type": "hotel",
+        "claimed_usd": 180.0,
+        "reimbursable_usd": 180.0,
+        "notes": []
+      }
+    ],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "hotel",
+          "amount": 180,
+          "city": "Oslo",
+          "label": "Nordic Inn, 1 night",
+          "nightly_rates": [
+            180
+          ]
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "eb00df5b-f8c8-42fa-9c50-4a4d9362fb3c",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": []
+}

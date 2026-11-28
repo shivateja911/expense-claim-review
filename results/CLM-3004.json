@@ -1,0 +1,88 @@
+{
+  "claim_id": "CLM-3004",
+  "decision": "needs_info",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-203",
+    "EX-206"
+  ],
+  "flags": [
+    "invalid_preapproval"
+  ],
+  "reply_to_employee": "Hi Lucas,\n\nThank you for submitting claim CLM-3004 for USD 249.00 from TechMart, dated 2026-02-20. Equipment purchases from USD 150.00 to USD 1,000.00 need a manager pre-approval of type equipment, and your record does not show one that covers this amount, so the number written on the claim could not be validated for this purchase. Please send a valid equipment pre-approval on your record that covers this amount. The claim can be decided once it is received.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:21:44Z",
+  "reviewer_note": "$249 equipment needs a valid equipment pre-approval. PA-5002 on the claim is not in the employee's record (no pre-approvals on file).",
+  "audit": {
+    "settled_by": "5. missing documentation or pre-approval",
+    "claimed_amount_usd": 249.0,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "10 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "settles",
+        "detail": "a valid equipment pre-approval on your record that covers this amount"
+      }
+    ],
+    "line_items": [],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "equipment",
+          "amount": 249,
+          "label": "Noise-cancelling headphones"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "e861cd75-1931-450e-97e1-b4406032f96d",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": [
+    {
+      "claim_id": "CLM-3004",
+      "decision": "needs_info",
+      "approved_amount_usd": 0.0,
+      "policy_refs": [
+        "EX-203",
+        "EX-206"
+      ],
+      "flags": [
+        "invalid_preapproval"
+      ],
+      "reply_to_employee": "Hi Lucas,\n\nWe are reviewing your claim CLM-3004 for USD 249.00 from TechMart, dated 2026-02-20. Equipment purchases from USD 150.00 to USD 1,000.00 need a manager pre-approval of type equipment, and your record does not show one that covers this amount. The number written on the claim also could not be validated for this purchase.\n\nTo move forward, please send us a valid equipment pre-approval on your record that covers this amount. The claim can be decided once we receive it.\n\nFinance Operations",
+      "escalate_to": "none",
+      "escalation_reason": "",
+      "saved_at": "2026-11-28T03:14:57Z",
+      "reply_status": "held_for_approval"
+    }
+  ]
+}

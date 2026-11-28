@@ -1,0 +1,111 @@
+{
+  "claim_id": "CLM-3001",
+  "decision": "approve",
+  "approved_amount_usd": 198.0,
+  "policy_refs": [
+    "EX-201"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Daniel,\n\nThank you for submitting your expense claim for the Bistro 44 expense dated 2026-02-26. We have reviewed it against policy, and it is within policy. We recommend approving the full amount of USD 198.00.\n\nNo action is needed from you at this time. A finance reviewer will check this recommendation and make the final decision.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reply_status": "held_for_approval",
+  "saved_at": "2026-11-28T03:20:56Z",
+  "reviewer_note": "Business lunch, 3 attendees named (limit $225), purpose stated, no alcohol; filed in 4 days; within monthly cap ($598 of $1,500).",
+  "audit": {
+    "settled_by": "8. approve",
+    "claimed_amount_usd": 198.0,
+    "checks": [
+      {
+        "step": 1,
+        "check": "prohibited item",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 2,
+        "check": "duplicate",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 3,
+        "check": "late filing",
+        "outcome": "passed",
+        "detail": "4 days"
+      },
+      {
+        "step": 4,
+        "check": "split purchase",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 5,
+        "check": "documentation and pre-approval",
+        "outcome": "passed",
+        "detail": ""
+      },
+      {
+        "step": 6,
+        "check": "reimbursable amount",
+        "outcome": "calculated",
+        "detail": "USD 198.00"
+      },
+      {
+        "step": 7,
+        "check": "monthly cap",
+        "outcome": "passed",
+        "detail": "USD 598.00 of USD 1,500.00"
+      },
+      {
+        "step": 8,
+        "check": "approve",
+        "outcome": "settles",
+        "detail": "USD 198.00"
+      }
+    ],
+    "line_items": [
+      {
+        "type": "meal",
+        "claimed_usd": 198.0,
+        "reimbursable_usd": 198.0,
+        "notes": []
+      }
+    ],
+    "facts_reported_by_model": {
+      "items": [
+        {
+          "type": "meal",
+          "amount": 198,
+          "label": "Lunch at Bistro 44",
+          "alcohol_amount": 0,
+          "attendee_count": 3,
+          "attendees_identified": true,
+          "business_purpose": "Discuss Acme Corp renewal"
+        }
+      ]
+    },
+    "receipt_confirmed_by_reviewer": false,
+    "model": "claude-sonnet-5-5",
+    "session_id": "4e260006-ae4d-49f4-bdc1-2c69804dbc9d",
+    "mode": "review",
+    "reviewer_message": null
+  },
+  "history": [
+    {
+      "claim_id": "CLM-3001",
+      "decision": "approve",
+      "approved_amount_usd": 198.0,
+      "policy_refs": [
+        "EX-201"
+      ],
+      "flags": [],
+      "reply_to_employee": "Hi Daniel,\n\nWe have reviewed your expense claim for Bistro 44 dated 2026-02-26 for USD 198.00. It is within policy, so we recommend approving the full amount of USD 198.00. A finance reviewer will check this recommendation and make the final decision. No action is needed from you at this time.\n\nFinance Operations",
+      "escalate_to": "none",
+      "escalation_reason": "",
+      "saved_at": "2026-11-28T03:14:12Z",
+      "reply_status": "held_for_approval"
+    }
+  ]
+}
