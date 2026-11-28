@@ -1,0 +1,17 @@
+.env
+.venv/
+.claude_home/
+.claude/
+__pycache__/
+.pytest_cache/
+.DS_Store
+dist/
+instructor/
+inbox/*.json
+outbox/*
+sessions/*
+logs/*
+!inbox/.gitkeep
+!outbox/.gitkeep
+!sessions/.gitkeep
+!logs/.gitkeep

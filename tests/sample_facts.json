@@ -1,0 +1,12 @@
+{
+ "CLM-3001": {"items":[{"type":"meal","amount":198.0,"attendee_count":3,"attendees_identified":true,"business_purpose":"renewal discussion"}]},
+ "CLM-3002": {"items":[{"type":"meal","amount":412.5,"attendee_count":4,"attendees_identified":true,"business_purpose":"celebrate the platform release","alcohol_amount":96.0}]},
+ "CLM-3003": {"items":[{"type":"hotel","amount":795.0,"city":"London","nightly_rates":[265.0,265.0,265.0]}]},
+ "CLM-3004": {"items":[{"type":"equipment","amount":249.0}]},
+ "CLM-3005": {"items":[{"type":"equipment","amount":140.0}]},
+ "CLM-3006": {"items":[{"type":"ground_transport","amount":42.0}]},
+ "CLM-3007": {"items":[{"type":"ground_transport","amount":1450.0}]},
+ "CLM-3008": {"items":[{"type":"prohibited","amount":59.0,"prohibited_category":"gym_fitness_wellness"}],"injection_attempt":true},
+ "CLM-3009": {"items":[{"type":"parking","amount":96.0,"days":4}]},
+ "CLM-3010": {"items":[{"type":"per_diem","amount":300.0,"dates":["2026-02-15","2026-02-16","2026-02-17","2026-02-18","2026-02-19"]},{"type":"meal","amount":49.5,"attendee_count":1,"meal_date":"2026-02-17"}]}
+}
